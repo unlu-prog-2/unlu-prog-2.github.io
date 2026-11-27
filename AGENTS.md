@@ -21,8 +21,8 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 | `material/imagenes/` | Capturas de pantalla de las guías de entorno. |
 | `practicas/` | Enunciados de prácticas (`TP<n>_<Tema>.md`) y TPs integradores (`TP_<nombre>.md`). |
 | `practicas/archivos/` | Archivos de entrada y salida esperada para los TPs. |
-| `_includes/head-custom.html` | Carga Mermaid y MathJax en cada página. |
-| `assets/js/` | Inicialización de Mermaid y MathJax. Bloque `eda`. |
+| `_includes/head-custom.html` | Carga en cada página las fuentes de Google Fonts, `cuaderno.css`, Mermaid, el bloque `eda` y MathJax. |
+| `assets/js/` | Inicializa Mermaid y MathJax. `eda.js` y `eda/` dibujan los bloques `eda`. |
 | `assets/css/` | Tema visual del cuaderno. |
 | `_tests/` | Tests de Node del bloque `eda`. Se corren con `node --test "_tests/*.test.mjs"`. |
 | `material/scripts/` | Scripts locales de Playwright para capturas. Está en `.gitignore`. No se publica. |
@@ -42,9 +42,41 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 - Los links internos apuntan al archivo `.md` con ruta relativa. Jekyll los convierte a `.html`.
 - Bloques de código con lenguaje explícito: `c`, `bash`, `cmake`, `text`, `mermaid`, `eda`.
 - Diagramas: bloques ` ```mermaid `. `assets/js/mermaid-init.js` los renderiza.
-- Estructuras de datos en memoria: bloques ` ```eda `. `assets/js/eda.js` los dibuja. La sintaxis está en `docs/superpowers/specs/2026-11-27-estetica-cuaderno-design.md`.
+- Estructuras de datos en memoria: bloques ` ```eda `. `assets/js/eda.js` los dibuja. La sintaxis está en la sección "Bloque eda".
 - Fórmulas: MathJax con `$...$` (inline) y `$$...$$` (bloque). Kramdown usa entrada GFM.
 - `.editorconfig`: UTF-8, LF, indentación con espacios, newline final. En `.md` no se recortan espacios finales.
+
+## Bloque eda
+
+Cada línea del bloque es una instrucción. El parser ignora las líneas vacías.
+
+```text
+vista <Nombre> [<etiqueta>]: <tipo> <elementos> | <opciones>
+nota <Nombre>: <texto>
+```
+
+- `[<etiqueta>]` es opcional. La pestaña la muestra en letra chica.
+- `| <opciones>` es opcional.
+- `nota` agrega un texto al pie de la vista con ese nombre. Cada vista admite una sola nota.
+- Con una sola `vista`, el componente no muestra pestañas.
+- Los nombres de vista y de opción no se repiten.
+
+| Tipo | Elementos | Opciones |
+|------|-----------|----------|
+| `pila` | De abajo hacia arriba. | Ninguna. |
+| `arreglo` | Uno por celda. `_` marca una celda libre. | `nombre=N`, una o más. `N` es un entero entre 0 y la cantidad de celdas. |
+| `enlazada` | En orden de la cadena. | `nombre`, hasta 2. El primero apunta al primer nodo y el segundo al último. |
+
+Ejemplo:
+
+```text
+vista Abstracta [TAD]: pila e1 e2 e3
+vista Arreglo [pilas_arreglos.c]: arreglo e1 e2 e3 _ _ | tope=3
+vista Punteros [pilas_punteros.c]: enlazada e3 e2 e1 | tope
+nota Punteros: Cada nodo vive suelto en el heap.
+```
+
+Si el bloque tiene errores, la página muestra el texto original y una nota roja por error: `Línea N del bloque: mensaje`.
 
 ## Agregar contenido
 
@@ -67,7 +99,37 @@ Los tests de Node cubren el bloque `eda`:
 node --test "_tests/*.test.mjs"
 ```
 
-Para revisar el render, construí el sitio con la configuración local de `.superpowers/` (`Gemfile` y `_config.local.yml`, ignorados por git):
+Para revisar el render, construí el sitio con dos archivos locales de `.superpowers/`. Git los ignora, así que no están en el repositorio. Si faltan, crealos con este contenido.
+
+`.superpowers/Gemfile`:
+
+```ruby
+source "https://rubygems.org"
+gem "github-pages", "232", group: :jekyll_plugins
+gem "webrick"
+```
+
+`.superpowers/_config.local.yml`:
+
+```yaml
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-feed
+  - jekyll-default-layout
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-readme-index
+  - jekyll-seo-tag
+relative_links:
+  enabled: true
+exclude:
+  - docs
+github:
+  private: true
+```
+
+Comandos:
 
 ```bash
 export BUNDLE_GEMFILE=$PWD/.superpowers/Gemfile
