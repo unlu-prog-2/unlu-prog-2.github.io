@@ -14,3 +14,8 @@ Gemfile.lock
 
 node_modules/
 material/scripts/
+
+# Herramientas locales
+.superpowers/
+.playwright-mcp/
+docs/superpowers/plans/
