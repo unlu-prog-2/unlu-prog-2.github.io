@@ -112,14 +112,14 @@ div.language-plaintext::before { content: "text"; }
 div.language-powershell::before { content: "powershell"; }
 
 div.highlighter-rouge div.highlight,
-div.highlighter-rouge pre,
-div.highlighter-rouge pre.highlight {
+.markdown-body div.highlighter-rouge .highlight pre,
+.markdown-body div.highlighter-rouge pre {
   background: transparent;
   margin: 0;
   border-radius: 0;
 }
 
-div.highlighter-rouge pre {
+.markdown-body div.highlighter-rouge .highlight pre {
   padding: 10px 14px;
   color: var(--terminal-texto);
   font-family: var(--fuente-codigo);
@@ -136,29 +136,36 @@ div.highlighter-rouge code {
 }
 
 /* Paleta Rouge oscura */
-div.highlighter-rouge .c,
-div.highlighter-rouge .c1,
-div.highlighter-rouge .cm,
-div.highlighter-rouge .cp { color: #8a8f99; }
+.markdown-body div.highlighter-rouge pre span {
+  background: transparent;
+  color: var(--terminal-texto);
+  font-style: normal;
+  font-weight: normal;
+}
 
-div.highlighter-rouge .k,
-div.highlighter-rouge .kt,
-div.highlighter-rouge .kd { color: #ff9e7a; }
+.markdown-body div.highlighter-rouge pre span.c,
+.markdown-body div.highlighter-rouge pre span.c1,
+.markdown-body div.highlighter-rouge pre span.cm,
+.markdown-body div.highlighter-rouge pre span.cp { color: #8a8f99; }
 
-div.highlighter-rouge .nf,
-div.highlighter-rouge .nb { color: #7cc7ff; }
+.markdown-body div.highlighter-rouge pre span.k,
+.markdown-body div.highlighter-rouge pre span.kt,
+.markdown-body div.highlighter-rouge pre span.kd { color: #ff9e7a; }
 
-div.highlighter-rouge .s,
-div.highlighter-rouge .s1,
-div.highlighter-rouge .s2,
-div.highlighter-rouge .sc { color: #a8e08f; }
+.markdown-body div.highlighter-rouge pre span.nf,
+.markdown-body div.highlighter-rouge pre span.nb { color: #7cc7ff; }
 
-div.highlighter-rouge .m,
-div.highlighter-rouge .mi,
-div.highlighter-rouge .mf { color: var(--resaltado); }
+.markdown-body div.highlighter-rouge pre span.s,
+.markdown-body div.highlighter-rouge pre span.s1,
+.markdown-body div.highlighter-rouge pre span.s2,
+.markdown-body div.highlighter-rouge pre span.sc { color: #a8e08f; }
 
-div.highlighter-rouge .o,
-div.highlighter-rouge .p { color: var(--terminal-texto); }
+.markdown-body div.highlighter-rouge pre span.m,
+.markdown-body div.highlighter-rouge pre span.mi,
+.markdown-body div.highlighter-rouge pre span.mf { color: var(--resaltado); }
+
+.markdown-body div.highlighter-rouge pre span.o,
+.markdown-body div.highlighter-rouge pre span.p { color: var(--terminal-texto); }
 
 /* ===== Tablas ===== */
 .markdown-body table {
@@ -200,6 +207,7 @@ div.highlighter-rouge .p { color: var(--terminal-texto); }
 .markdown-body img {
   border: 2px solid var(--tinta);
   border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .markdown-body hr {
