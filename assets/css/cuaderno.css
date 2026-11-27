@@ -75,6 +75,8 @@ body {
   color: var(--tinta);
   font-family: var(--fuente-codigo);
   font-size: 0.85em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* ===== Bloques de código: ventana de terminal ===== */
@@ -110,6 +112,7 @@ div.language-json::before { content: "json"; }
 div.language-markdown::before { content: "markdown"; }
 div.language-plaintext::before { content: "text"; }
 div.language-powershell::before { content: "powershell"; }
+div.language-eda::before { content: "eda"; }
 
 div.highlighter-rouge div.highlight,
 .markdown-body div.highlighter-rouge .highlight pre,
@@ -176,6 +179,8 @@ div.highlighter-rouge code {
   border-spacing: 0;
   filter: drop-shadow(5px 5px 0 var(--tinta));
   margin-bottom: 24px;
+  width: max-content;
+  max-width: 100%;
 }
 
 .markdown-body table th {
@@ -186,12 +191,27 @@ div.highlighter-rouge code {
 
 .markdown-body table th,
 .markdown-body table td {
-  border-color: var(--tinta);
+  border: 0;
+  border-right: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+}
+
+.markdown-body table tr > :last-child {
+  border-right: 0;
+}
+
+.markdown-body table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .markdown-body table tr,
 .markdown-body table tr:nth-child(2n) {
   background: transparent;
+}
+
+/* ===== Listas ===== */
+.markdown-body ol {
+  padding-left: 2.4em;
 }
 
 /* ===== Citas ===== */
