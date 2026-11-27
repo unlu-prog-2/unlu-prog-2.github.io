@@ -31,7 +31,7 @@ El sitio no declara tema en `_config.yml`. GitHub Pages aplica el tema Primer, q
 - Archivo nuevo `assets/css/cuaderno.css`. `head-custom.html` lo carga junto con las fuentes.
 - `h1` y `h2` usan Kalam. El `h1` lleva el resaltado amarillo.
 - Los bloques de código usan la ventana de terminal. La barra muestra el lenguaje del bloque. El resaltado de sintaxis de Rouge usa una paleta oscura propia.
-- Las tablas van en caja blanca con borde grueso y sombra rayada. El encabezado usa Kalam.
+- Las tablas van en caja blanca con borde grueso y sombra dura. El encabezado usa Kalam.
 - Las citas (`>`) se muestran como nota en caja blanca con borde irregular.
 - Las fórmulas MathJax no cambian. Las imágenes reciben un borde.
 
@@ -80,7 +80,7 @@ nota Punteros: Cada nodo vive suelto en el heap.
 `assets/js/eda.js` es un módulo ES. `head-custom.html` lo carga. Tiene tres partes con interfaces separadas:
 
 - **Parser**: recibe el texto del bloque. Devuelve una lista de vistas `{nombre, etiqueta, tipo, elementos, opciones, nota}` o una lista de errores `{linea, mensaje}`.
-- **Dibujante**: recibe una vista. Devuelve un elemento SVG con un `<title>` que describe la vista.
+- **Dibujante**: recibe una vista. Devuelve el texto de un SVG con un `<title>` que describe la vista.
 - **Pestañas**: recibe las vistas dibujadas. Devuelve el componente con botones `role="tab"`, `aria-selected` y navegación con flechas del teclado.
 
 Los estilos del componente van en `assets/css/cuaderno.css`.
