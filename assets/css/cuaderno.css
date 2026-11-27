@@ -1,0 +1,210 @@
+/* Tema cuaderno + terminal */
+
+/* ===== Variables ===== */
+:root {
+  --papel: #fbf7ef;
+  --puntos: #d9d2c3;
+  --tinta: #1d1d1f;
+  --resaltado: #ffd23f;
+  --terminal: #22232a;
+  --terminal-texto: #e9e6dc;
+  --texto-secundario: #5b5649;
+  --error: #c62828;
+  --encabezado-tabla: #f1ece1;
+  --fuente-titulo: 'Kalam', cursive;
+  --fuente-texto: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --fuente-codigo: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ===== Base ===== */
+body {
+  background-color: var(--papel);
+  background-image: radial-gradient(var(--puntos) 1.1px, transparent 1.1px);
+  background-size: 16px 16px;
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.markdown-body {
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ===== Títulos ===== */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.markdown-body h1,
+.markdown-body h2 {
+  border-bottom: none;
+}
+
+.markdown-body h1 {
+  display: table;
+  background: var(--resaltado);
+  padding: 0 10px;
+  border-radius: 3px 8px 4px 9px;
+}
+
+.markdown-body > h1:first-child {
+  display: block;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.markdown-body > h1:first-child a {
+  font-family: var(--fuente-titulo);
+  color: var(--tinta);
+}
+
+/* ===== Código en línea ===== */
+.markdown-body :not(pre) > code {
+  background: #fff;
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+  color: var(--tinta);
+  font-family: var(--fuente-codigo);
+  font-size: 0.85em;
+}
+
+/* ===== Bloques de código: ventana de terminal ===== */
+div.highlighter-rouge {
+  position: relative;
+  background: var(--terminal);
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+div.highlighter-rouge::before {
+  content: "";
+  display: block;
+  padding: 6px 10px 6px 58px;
+  background:
+    radial-gradient(circle at 5px 5px, #ff6b5b 4.5px, transparent 5px) 12px 50% / 10px 10px no-repeat,
+    radial-gradient(circle at 5px 5px, var(--resaltado) 4.5px, transparent 5px) 26px 50% / 10px 10px no-repeat,
+    radial-gradient(circle at 5px 5px, #4ecb71 4.5px, transparent 5px) 40px 50% / 10px 10px no-repeat;
+  border-bottom: 1px solid #3a3b44;
+  color: #9aa0ab;
+  font: 11px/1.4 var(--fuente-codigo);
+}
+
+div.language-c::before { content: "c"; }
+div.language-bash::before { content: "bash"; }
+div.language-cmake::before { content: "cmake"; }
+div.language-text::before { content: "text"; }
+div.language-sh::before { content: "sh"; }
+div.language-shell::before { content: "shell"; }
+div.language-json::before { content: "json"; }
+div.language-markdown::before { content: "markdown"; }
+div.language-plaintext::before { content: "text"; }
+div.language-powershell::before { content: "powershell"; }
+
+div.highlighter-rouge div.highlight,
+div.highlighter-rouge pre,
+div.highlighter-rouge pre.highlight {
+  background: transparent;
+  margin: 0;
+  border-radius: 0;
+}
+
+div.highlighter-rouge pre {
+  padding: 10px 14px;
+  color: var(--terminal-texto);
+  font-family: var(--fuente-codigo);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+div.highlighter-rouge code {
+  background: transparent;
+  border: none;
+  color: var(--terminal-texto);
+  font-family: var(--fuente-codigo);
+  font-size: 14px;
+}
+
+/* Paleta Rouge oscura */
+div.highlighter-rouge .c,
+div.highlighter-rouge .c1,
+div.highlighter-rouge .cm,
+div.highlighter-rouge .cp { color: #8a8f99; }
+
+div.highlighter-rouge .k,
+div.highlighter-rouge .kt,
+div.highlighter-rouge .kd { color: #ff9e7a; }
+
+div.highlighter-rouge .nf,
+div.highlighter-rouge .nb { color: #7cc7ff; }
+
+div.highlighter-rouge .s,
+div.highlighter-rouge .s1,
+div.highlighter-rouge .s2,
+div.highlighter-rouge .sc { color: #a8e08f; }
+
+div.highlighter-rouge .m,
+div.highlighter-rouge .mi,
+div.highlighter-rouge .mf { color: var(--resaltado); }
+
+div.highlighter-rouge .o,
+div.highlighter-rouge .p { color: var(--terminal-texto); }
+
+/* ===== Tablas ===== */
+.markdown-body table {
+  background: #fff;
+  border: 2.2px solid var(--tinta);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  filter: drop-shadow(5px 5px 0 var(--tinta));
+  margin-bottom: 24px;
+}
+
+.markdown-body table th {
+  background: var(--encabezado-tabla);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  border-color: var(--tinta);
+}
+
+.markdown-body table tr,
+.markdown-body table tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* ===== Citas ===== */
+.markdown-body blockquote {
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: 12px 14px 10px 16px;
+  color: var(--tinta);
+  padding: 8px 16px;
+}
+
+/* ===== Imágenes y separadores ===== */
+.markdown-body img {
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+}
+
+.markdown-body hr {
+  background: none;
+  height: 0;
+  border: none;
+  border-top: 2px dotted var(--puntos);
+}
