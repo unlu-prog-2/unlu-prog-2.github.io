@@ -216,3 +216,10 @@ div.highlighter-rouge code {
   border: none;
   border-top: 2px dotted var(--puntos);
 }
+
+/* ===== Mermaid ===== */
+.markdown-body pre.mermaid {
+  background: transparent;
+  border: none;
+  padding: 0;
+}

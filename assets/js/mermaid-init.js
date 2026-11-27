@@ -9,7 +9,7 @@ function normalizeMermaidBlocks() {
 
     const container = document.createElement("pre");
     container.className = "mermaid";
-    container.textContent = code.textContent || "";
+    container.textContent = (code.textContent || "").replace(/\\n/g, "<br/>");
     pre.replaceWith(container);
   });
 }
@@ -33,5 +33,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       background: "#fbf7ef",
     },
   });
+  await document.fonts.load("17px Kalam");
   await mermaid.run({ querySelector: "pre.mermaid" });
 });
