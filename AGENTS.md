@@ -7,7 +7,7 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 
 - URL: https://unlu-prog-2.github.io
 - Contenido en español rioplatense (voseo: "podés", "tenés").
-- GitHub Pages construye el sitio con Jekyll a partir de `main`. No hay `Gemfile`, ni build local, ni CI propio.
+- GitHub Pages construye el sitio con Jekyll a partir de `main`. No hay `Gemfile` ni CI propio.
 
 ## Estructura
 
@@ -22,7 +22,9 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 | `practicas/` | Enunciados de prácticas (`TP<n>_<Tema>.md`) y TPs integradores (`TP_<nombre>.md`). |
 | `practicas/archivos/` | Archivos de entrada y salida esperada para los TPs. |
 | `_includes/head-custom.html` | Carga Mermaid y MathJax en cada página. |
-| `assets/js/` | Inicialización de Mermaid y MathJax. |
+| `assets/js/` | Inicialización de Mermaid y MathJax. Bloque `eda`. |
+| `assets/css/` | Tema visual del cuaderno. |
+| `_tests/` | Tests de Node del bloque `eda`. Se corren con `node --test "_tests/*.test.mjs"`. |
 | `material/scripts/` | Scripts locales de Playwright para capturas. Está en `.gitignore`. No se publica. |
 
 ## Convenciones de páginas
@@ -38,8 +40,9 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
   ```
 
 - Los links internos apuntan al archivo `.md` con ruta relativa. Jekyll los convierte a `.html`.
-- Bloques de código con lenguaje explícito: `c`, `bash`, `cmake`, `text`, `mermaid`.
+- Bloques de código con lenguaje explícito: `c`, `bash`, `cmake`, `text`, `mermaid`, `eda`.
 - Diagramas: bloques ` ```mermaid `. `assets/js/mermaid-init.js` los renderiza.
+- Estructuras de datos en memoria: bloques ` ```eda `. `assets/js/eda.js` los dibuja. La sintaxis está en `docs/superpowers/specs/2026-11-27-estetica-cuaderno-design.md`.
 - Fórmulas: MathJax con `$...$` (inline) y `$$...$$` (bloque). Kramdown usa entrada GFM.
 - `.editorconfig`: UTF-8, LF, indentación con espacios, newline final. En `.md` no se recortan espacios finales.
 
@@ -58,4 +61,18 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 
 ## Verificación
 
-No hay tests. Para revisar el render, levantar Jekyll localmente con el gem `github-pages` o revisar el sitio publicado después del push.
+Los tests de Node cubren el bloque `eda`:
+
+```bash
+node --test "_tests/*.test.mjs"
+```
+
+Para revisar el render, construí el sitio con la configuración local de `.superpowers/` (`Gemfile` y `_config.local.yml`, ignorados por git):
+
+```bash
+export BUNDLE_GEMFILE=$PWD/.superpowers/Gemfile
+bundle exec jekyll build --config _config.yml,.superpowers/_config.local.yml -d .superpowers/_site
+bundle exec jekyll serve --config _config.yml,.superpowers/_config.local.yml -d .superpowers/_site --port 4000
+```
+
+Las páginas quedan en `http://localhost:4000/material/pilas-apunte.html`. El build no debe imprimir líneas con `Error`.
