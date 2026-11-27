@@ -73,7 +73,7 @@ nota Punteros: Cada nodo vive suelto en el heap.
 |------|-----------|----------|--------|
 | `pila` | De abajo hacia arriba | ninguna | Cajas apiladas. La de arriba va resaltada y la señala la flecha `tope`. |
 | `arreglo` | Uno por celda. `_` marca una celda libre. | `nombre=índice`, una o más | Celdas con índice arriba. Cada opción dibuja una flecha con su nombre hacia la celda. |
-| `enlazada` | En orden de la cadena | `nombre`, uno o más | Nodos `dato \| •` unidos por flechas hasta `NULL`. El primer nombre apunta al primer nodo y el segundo al último. |
+| `enlazada` | En orden de la cadena | `nombre`, uno o dos | Nodos `dato \| •` unidos por flechas hasta `NULL`. El primer nombre apunta al primer nodo y el segundo al último. |
 
 ### Componentes
 
