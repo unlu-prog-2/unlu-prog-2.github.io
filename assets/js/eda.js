@@ -8,7 +8,7 @@ function mostrarErrores(bloque, errores) {
   contenedor.className = 'eda-errores';
   for (const { linea, mensaje } of errores) {
     const p = document.createElement('p');
-    p.textContent = `Línea ${linea}: ${mensaje}`;
+    p.textContent = `Línea ${linea} del bloque: ${mensaje}`;
     contenedor.append(p);
   }
   bloque.after(contenedor);

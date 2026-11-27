@@ -67,6 +67,7 @@ export function crearComponente(vistas, svgs) {
     lista.append(pestana);
     paneles.push(crearPanel(vista, svgs[i], {
       role: 'tabpanel',
+      tabindex: '0',
       id: `${base}-panel-${i}`,
       'aria-labelledby': `${base}-pestana-${i}`,
     }));
