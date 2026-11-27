@@ -110,3 +110,66 @@ test('caracteres especiales se guardan literales', () => {
   assert.deepEqual(errores, []);
   assert.deepEqual(vistas[0].elementos, ['<a>', '&b']);
 });
+
+test('enlazada con más de 2 opciones', () => {
+  const { vistas, errores } = parsearEda('vista L: enlazada a b | inicio medio final');
+  assert.equal(errores.length, 1);
+  assert.equal(errores[0].mensaje, 'una enlazada admite hasta 2 opciones');
+  assert.deepEqual(vistas, []);
+});
+
+test('opción repetida en un arreglo', () => {
+  const { errores } = parsearEda('vista A: arreglo a b _ | tope=1 tope=2');
+  assert.equal(errores.length, 1);
+  assert.equal(errores[0].mensaje, 'opción repetida "tope"');
+});
+
+test('opción repetida en una enlazada', () => {
+  const { errores } = parsearEda('vista L: enlazada a b | tope tope');
+  assert.equal(errores.length, 1);
+  assert.equal(errores[0].mensaje, 'opción repetida "tope"');
+});
+
+test('nota repetida para la misma vista', () => {
+  const { vistas, errores } = parsearEda('vista A: pila a\nnota A: uno\nnota A: dos');
+  assert.equal(errores.length, 1);
+  assert.equal(errores[0].linea, 3);
+  assert.equal(errores[0].mensaje, 'nota repetida "A"');
+  assert.deepEqual(vistas, []);
+});
+
+test('fines de línea CRLF', () => {
+  const { vistas, errores } = parsearEda('vista A: pila a b\r\nvista B: arreglo a _ | tope=1\r\nnota B: x\r\n');
+  assert.deepEqual(errores, []);
+  assert.deepEqual(vistas[0].elementos, ['a', 'b']);
+  assert.deepEqual(vistas[1].opciones, [{ nombre: 'tope', indice: 1 }]);
+  assert.equal(vistas[1].nota, 'x');
+});
+
+test('barra sin opciones', () => {
+  const { vistas, errores } = parsearEda('vista A: arreglo a b |\nvista P: pila a |');
+  assert.deepEqual(errores, []);
+  assert.deepEqual(vistas[0].opciones, []);
+  assert.deepEqual(vistas[1].opciones, []);
+});
+
+test('índice negativo o no numérico', () => {
+  for (const opcion of ['tope=-1', 'tope=x']) {
+    const { errores } = parsearEda(`vista A: arreglo a b | ${opcion}`);
+    assert.equal(errores.length, 1, opcion);
+    assert.equal(errores[0].mensaje, 'el índice de "tope" debe ser un número entero');
+  }
+});
+
+test('vistas llamadas vista y nota', () => {
+  const { vistas, errores } = parsearEda('vista vista: pila a\nvista nota: pila b\nnota nota: hola');
+  assert.deepEqual(errores, []);
+  assert.deepEqual(vistas.map((v) => v.nombre), ['vista', 'nota']);
+  assert.equal(vistas[1].nota, 'hola');
+});
+
+test('enlazada con opción con índice', () => {
+  const { errores } = parsearEda('vista L: enlazada a b | tope=1');
+  assert.equal(errores.length, 1);
+  assert.equal(errores[0].mensaje, 'en una enlazada, "tope" no lleva índice');
+});

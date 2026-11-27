@@ -11,9 +11,15 @@ function leerOpciones(tipo, textoOpciones, cantidadCeldas) {
   if (tipo === 'pila') {
     return palabras.length ? { error: 'pila no admite opciones' } : { opciones: [] };
   }
+  if (tipo === 'enlazada' && palabras.length > 2) {
+    return { error: 'una enlazada admite hasta 2 opciones' };
+  }
   const opciones = [];
   for (const palabra of palabras) {
     const [nombre, indiceTexto, ...sobrante] = palabra.split('=');
+    if (opciones.some((o) => o.nombre === nombre)) {
+      return { error: `opción repetida "${nombre}"` };
+    }
     if (tipo === 'enlazada') {
       if (indiceTexto !== undefined) {
         return { error: `en una enlazada, "${nombre}" no lleva índice` };
@@ -83,7 +89,13 @@ export function parsearEda(texto) {
     });
   });
 
+  const conNota = new Set();
   for (const nota of notas) {
+    if (conNota.has(nota.nombre)) {
+      errores.push({ linea: nota.linea, mensaje: `nota repetida "${nota.nombre}"` });
+      continue;
+    }
+    conNota.add(nota.nombre);
     const vista = vistas.find((v) => v.nombre === nota.nombre);
     if (vista) vista.nota = nota.texto;
     else if (!nombres.has(nota.nombre)) {
