@@ -7,6 +7,8 @@ const MARGEN_CELDA = 10;
 const ALTO_CELDA = 40;
 const ANCHO_MINIMO_CELDA = 56;
 const SOMBRA = 5;
+const ANCHO_CARACTER_ROTULO = 11;
+const MARGEN = 20;
 
 function escapar(texto) {
   return String(texto)
@@ -18,6 +20,10 @@ function escapar(texto) {
 
 function anchoTexto(texto) {
   return texto.length * ANCHO_CARACTER + 2 * MARGEN_CELDA;
+}
+
+function anchoRotulo(texto) {
+  return texto.length * ANCHO_CARACTER_ROTULO;
 }
 
 function caja(x, y, ancho, alto, relleno, atributos = '') {
@@ -67,7 +73,7 @@ function grupoFlecha(atributos, trazo) {
 }
 
 function envolver(titulo, ancho, alto, cuerpo) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}" width="100%" role="img">`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}" role="img">`
     + `<title>${escapar(titulo)}</title>${cuerpo}</svg>`;
 }
 
@@ -82,7 +88,7 @@ function dibujarPila(vista) {
   const x = 40;
   const paso = ALTO_CELDA + 4;
   const y0 = 40;
-  const anchoSvg = x + ancho + 200;
+  const anchoSvg = x + ancho + 130;
   const alto = Math.max(130, y0 + Math.max(n, 1) * paso + 30);
   let cuerpo = '';
   elementos.slice().reverse().forEach((valor, i) => {
@@ -107,20 +113,37 @@ function dibujarPila(vista) {
 
 function dibujarArreglo(vista) {
   const { elementos, opciones } = vista;
-  const x0 = 35;
   const yIndice = 52;
   const yCelda = 62;
-  let x = x0;
+  let xRelativa = 0;
   const celdas = elementos.map((valor, i) => {
     const ancho = Math.max(ANCHO_MINIMO_CELDA, valor === null ? 0 : anchoTexto(valor));
-    const celda = { valor, i, x, ancho, x2: x + ancho };
-    x += ancho;
+    const celda = { valor, i, x: xRelativa, ancho };
+    xRelativa += ancho;
     return celda;
   });
-  const finalCeldas = x;
+  const anchoCeldas = xRelativa;
+  const grupos = [];
+  for (const opcion of opciones) {
+    const grupo = grupos.find((g) => g.indice === opcion.indice);
+    if (grupo) grupo.nombres.push(opcion.nombre);
+    else grupos.push({ indice: opcion.indice, nombres: [opcion.nombre] });
+  }
+  for (const grupo of grupos) {
+    const destino = celdas[grupo.indice];
+    grupo.x = destino ? destino.x + destino.ancho / 2 : anchoCeldas + ANCHO_MINIMO_CELDA / 2;
+    grupo.texto = `${grupo.nombres.join(', ')} = ${grupo.indice}`;
+    grupo.medio = anchoRotulo(grupo.texto) / 2;
+  }
+  const x0 = Math.max(35, ...grupos.map((g) => MARGEN + g.medio - g.x));
+  for (const c of celdas) {
+    c.x += x0;
+    c.x2 = c.x + c.ancho;
+  }
+  const finalCeldas = x0 + anchoCeldas;
   let cuerpo = '';
-  cuerpo += `<rect x="${x0 + SOMBRA}" y="${yCelda + SOMBRA}" width="${Math.max(finalCeldas - x0, 1)}" height="${ALTO_CELDA}" rx="6" fill="${TINTA}"/>`;
-  cuerpo += `<rect x="${x0}" y="${yCelda}" width="${Math.max(finalCeldas - x0, 1)}" height="${ALTO_CELDA}" rx="6" fill="#fff" stroke="${TINTA}" stroke-width="2.2"/>`;
+  cuerpo += `<rect x="${x0 + SOMBRA}" y="${yCelda + SOMBRA}" width="${Math.max(anchoCeldas, 1)}" height="${ALTO_CELDA}" rx="6" fill="${TINTA}"/>`;
+  cuerpo += `<rect x="${x0}" y="${yCelda}" width="${Math.max(anchoCeldas, 1)}" height="${ALTO_CELDA}" rx="6" fill="#fff" stroke="${TINTA}" stroke-width="2.2"/>`;
   for (const c of celdas) {
     const relleno = c.valor === null ? 'none' : '#fff';
     cuerpo += `<rect data-celda="${c.i}" data-x2="${c.x2}" x="${c.x}" y="${yCelda}" width="${c.ancho}" height="${ALTO_CELDA}" fill="${relleno}" stroke="${TINTA}" stroke-width="2.2"/>`;
@@ -130,19 +153,19 @@ function dibujarArreglo(vista) {
       : texto(c.x + c.ancho / 2, yCelda + 26, c.valor, `data-elemento="${c.i}"`);
   }
   const yBase = yCelda + ALTO_CELDA;
-  opciones.forEach((opcion, k) => {
-    const destino = celdas[opcion.indice];
-    const xFlecha = destino
-      ? destino.x + destino.ancho / 2
-      : (celdas.length ? celdas[celdas.length - 1].x2 : x0) + ANCHO_MINIMO_CELDA / 2;
+  grupos.forEach((grupo, k) => {
+    const xFlecha = x0 + grupo.x;
     const yRotulo = yBase + 62 + k * 26;
     const trazo = `<path d="M${xFlecha} ${yRotulo - 22} L${xFlecha} ${yBase + 12}"/>`
       + `<path d="M${xFlecha - 6} ${yBase + 20} L${xFlecha} ${yBase + 11} L${xFlecha + 6} ${yBase + 20}"/>`;
-    cuerpo += grupoFlecha(`data-flecha="${escapar(opcion.nombre)}" data-x="${xFlecha}"`, trazo);
-    cuerpo += rotulo(xFlecha, yRotulo, `${opcion.nombre} = ${opcion.indice}`);
+    cuerpo += grupoFlecha(`data-flecha="${escapar(grupo.nombres.join(' '))}" data-x="${xFlecha}"`, trazo);
+    cuerpo += rotulo(xFlecha, yRotulo, grupo.texto);
   });
-  const ancho = Math.max(520, finalCeldas + ANCHO_MINIMO_CELDA + 40);
-  const alto = yBase + 62 + Math.max(opciones.length, 1) * 26 + 10;
+  const ancho = Math.ceil(Math.max(
+    finalCeldas + SOMBRA + MARGEN,
+    ...grupos.map((g) => x0 + g.x + g.medio + MARGEN),
+  ));
+  const alto = yBase + 62 + Math.max(grupos.length, 1) * 26 + 10;
   const ocupadas = elementos.filter((e) => e !== null).length;
   const titulo = `Arreglo de ${plural(elementos.length, 'celda', 'celdas')}, ${plural(ocupadas, 'ocupada', 'ocupadas')}`
     + opciones.map((o) => `. ${o.nombre} = ${o.indice}`).join('');
@@ -156,14 +179,22 @@ function dibujarEnlazada(vista) {
   const separacion = 50;
   const yNodo = 80;
   const alto = ALTO_CELDA + 6;
-  const x0 = 40;
-  let x = x0;
+  let xRelativa = 0;
   const nodos = elementos.map((valor, i) => {
     const datos = Math.max(ANCHO_MINIMO_CELDA, anchoTexto(valor));
-    const nodo = { valor, i, x, datos, ancho: datos + zonaPuntero };
-    x += nodo.ancho + separacion;
+    const nodo = { valor, i, x: xRelativa, datos, ancho: datos + zonaPuntero };
+    xRelativa += nodo.ancho + separacion;
     return nodo;
   });
+  const marcas = opciones.map((opcion, k) => {
+    const indiceNodo = k === 0 ? 0 : n - 1;
+    const nodo = nodos[indiceNodo];
+    const destino = nodo ? nodo.x + Math.min(nodo.datos / 2, 30) : 30;
+    return { opcion, k, nodo, indiceNodo, destino, medio: anchoRotulo(opcion.nombre) / 2 };
+  });
+  const x0 = Math.max(40, ...marcas.map((m) => MARGEN + m.medio - (m.destino - 20)));
+  for (const nodo of nodos) nodo.x += x0;
+  const finalNodos = n ? nodos[n - 1].x + nodos[n - 1].ancho + SOMBRA : x0 + 50;
   let cuerpo = '';
   nodos.forEach((nodo, i) => {
     const relleno = i === 0 ? RESALTADO : '#fff';
@@ -188,10 +219,8 @@ function dibujarEnlazada(vista) {
   if (n === 0) {
     cuerpo += `<text x="${x0 + 30}" y="${yNodo + alto / 2 + 5}" font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle" fill="${SECUNDARIO}">NULL</text>`;
   }
-  opciones.slice(0, 2).forEach((opcion, k) => {
-    const indiceNodo = k === 0 ? 0 : n - 1;
-    const nodo = nodos[indiceNodo];
-    const destinoX = nodo ? nodo.x + Math.min(nodo.datos / 2, 30) : x0 + 30;
+  for (const { opcion, k, nodo, indiceNodo, destino } of marcas) {
+    const destinoX = x0 + destino;
     const abajo = k === 1;
     const yDestino = abajo ? yNodo + alto + 6 : yNodo - 6;
     const yOrigen = abajo ? yNodo + alto + 56 : yNodo - 50;
@@ -199,8 +228,11 @@ function dibujarEnlazada(vista) {
     const atributos = `data-flecha="${escapar(opcion.nombre)}"${nodo ? ` data-nodo="${indiceNodo}"` : ''}`;
     cuerpo += grupoFlecha(atributos, flechaCurva(xOrigen + 12, yOrigen + (abajo ? -8 : 6), destinoX, yDestino));
     cuerpo += rotulo(xOrigen, abajo ? yOrigen + 14 : yOrigen - 2, opcion.nombre, 'middle');
-  });
-  const ancho = Math.max(520, x - separacion + 40);
+  }
+  const ancho = Math.ceil(Math.max(
+    finalNodos + MARGEN,
+    ...marcas.map((m) => x0 + m.destino - 20 + m.medio + MARGEN),
+  ));
   const altoSvg = yNodo + alto + 80;
   const titulo = n === 0
     ? 'Lista enlazada vacía'
