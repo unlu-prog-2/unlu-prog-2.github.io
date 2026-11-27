@@ -223,3 +223,98 @@ div.highlighter-rouge code {
   border: none;
   padding: 0;
 }
+
+/* ===== Bloque eda ===== */
+.eda {
+  position: relative;
+  margin: 18px 7px 18px 0;
+}
+
+.eda::after {
+  content: "";
+  position: absolute;
+  inset: 7px -7px -7px 7px;
+  z-index: 0;
+  border-radius: 14px;
+  background: repeating-linear-gradient(-45deg, #1d1d1f 0 1.3px, transparent 1.3px 6px);
+}
+
+.eda-caja {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 2.2px solid #1d1d1f;
+  border-radius: 14px 16px 12px 18px;
+  overflow: hidden;
+}
+
+.eda-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+  border-bottom: 2px solid #1d1d1f;
+}
+
+.eda-pestana {
+  font-family: 'Kalam', cursive;
+  font-weight: 700;
+  font-size: 16px;
+  color: #1d1d1f;
+  padding: 4px 14px 2px;
+  border: 2px solid #1d1d1f;
+  border-bottom: none;
+  border-radius: 10px 12px 0 0;
+  background: #f1ece1;
+  cursor: pointer;
+  margin-bottom: -2px;
+}
+
+.eda-pestana[aria-selected="true"] {
+  background: #ffd23f;
+}
+
+.eda-pestana small {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 11px;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+.eda-pestana:focus-visible {
+  outline: 2px solid #1d1d1f;
+  outline-offset: 2px;
+}
+
+.eda-panel {
+  padding: 18px 16px 10px;
+  overflow-x: auto;
+}
+
+.eda-panel[hidden] {
+  display: none;
+}
+
+.eda-panel svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.eda-nota {
+  font-family: 'Kalam', cursive;
+  font-size: 16px;
+  color: #5b5649;
+  margin: 4px 0 0;
+}
+
+.eda-errores p {
+  color: #c62828;
+  background: #fff;
+  border: 2px solid #c62828;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin: 6px 0;
+}
