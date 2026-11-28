@@ -36,14 +36,19 @@ vista Cursada: pila Recursividad TADs Listas Pilas Colas
 
 {% include unidades-tarjetas.html %}
 
----
+<section class="memoria" markdown="1">
 
 ## En memoria de Pablo Chale
 
-![Pablo Chale](imagenes/pcchale.jpg "Pablo Chale")
+<div class="memoria-cuerpo">
+<img src="{{ '/imagenes/pcchale.jpg' | relative_url }}" alt="Pablo Chale" title="Pablo Chale">
+<div markdown="1">
 
-**Pablo Chale** fue parte muy valiosa de esta cátedra.  
-Su dedicación a la enseñanza, la cercanía con las y los estudiantes y el compromiso con la Universidad dejaron una huella profunda.
+**Pablo Chale** fue parte muy valiosa de esta cátedra. Su dedicación a la enseñanza, la cercanía con las y los estudiantes y el compromiso con la Universidad dejaron una huella profunda.
 
-> Lo recordamos con cariño y gratitud.  
-> Su aporte sigue presente en el espíritu de esta guía y en quienes aprendimos con él.
+> Lo recordamos con cariño y gratitud. Su aporte sigue presente en el espíritu de esta guía y en quienes aprendimos con él.
+
+</div>
+</div>
+
+</section>
