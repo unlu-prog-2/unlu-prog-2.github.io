@@ -1,56 +1,40 @@
+---
+title: Estructuras de Datos y Algoritmos 1
+redirect_from: /guia-eda1.html
+---
+
 # Estructuras de Datos y Algoritmos 1
 
-Bienvenidas y bienvenidos al sitio oficial de la asignatura **Estructuras de Datos y Algoritmos 1** (EDA 1).
+<div class="bienvenida" markdown="1">
+<div class="bienvenida-texto" markdown="1">
 
-## 📚 Sobre la materia
+Bienvenidas y bienvenidos a **Estructuras de Datos y Algoritmos 1**. En esta materia vas a aprender a organizar datos en memoria y a medir cuánto cuesta cada operación. Vas a trabajar con recursividad, tipos abstractos de datos, listas, pilas y colas, y los vas a implementar en C.
 
-**→ [Ver cronograma y materiales de EDA 1](guia-eda1.md)**
+La cursada avanza por unidades. Cada unidad tiene un apunte y una práctica. Las prácticas se resuelven en equipo, en un repositorio de GitHub. Las consultas van al Discord de la materia. La materia la dicta Mario Perello con su equipo docente en Luján y Chivilcoy. [Conocé a la cátedra](catedra.md).
 
-## 👨‍🏫 Equipo docente
+</div>
+<div class="bienvenida-dibujo" markdown="1">
 
-- **Mario Perello** — Profesor Responsable
-- **Jose Racker** — JTP (Luján)
-- **Mariano Goldman** — Ayudante (Chivilcoy)
-- **Claudia Reinaudi** — Ayudante (Luján)
-- **Franco Parzanese** — Ayudante (Chivilcoy)
+```eda
+vista Cursada: pila Recursividad TADs Listas Pilas Colas
+```
 
-## � Comunidad Discord
+</div>
+</div>
 
-¿Preguntas? ¿Necesitas ayuda? ¡Únete a nuestro servidor de Discord!
+## Empezá por acá
 
-**→ [Entrar al Discord](https://discord.gg/TEprdzGkmG)**
+1. [Armá tu entorno](entorno.md): compilador de C, CMake, VS Code y Git.
+2. [Creá el repositorio de tu equipo](entorno.md#guia-base) a partir de la plantilla guia-base.
+3. [Sumate al Discord](https://discord.gg/TEprdzGkmG) para hacer consultas.
 
-## �🔗 Recursos y materiales
+<p id="proxima-entrega" class="proxima-entrega" hidden></p>
+{% include entregas-json.html %}
+<script type="module" src="{{ '/assets/js/proxima-entrega.js' | relative_url }}"></script>
 
-### 📝 Guía de Trabajos Prácticos
-Todo el contenido de prácticas ya está integrado en este sitio.
+## Unidades {#titulo-unidades}
 
-**→ [Ver guía completa de EDA 1](guia-eda1.md)**
-
-Desde esa página vas a encontrar:
-- Enunciados de todos los trabajos prácticos
-- Ejercicios teóricos y prácticos
-- Guías de configuración del ambiente (VS Code, Git)
-- Cronograma de entregas
-
-### 💻 Guía Base — Plantilla de proyecto para equipos
-Repositorio plantilla que contiene la estructura base del proyecto con archivos para completar a lo largo de toda la cursada.
-
-**Usa este repositorio como plantilla** para crear el repositorio de tu equipo:
-
-**→ [github.com/unlu-prog-2/guia-base](https://github.com/unlu-prog-2/guia-base)**
-
-**Pasos para crear tu repositorio:**
-1. Ir al repositorio [guia-base](https://github.com/unlu-prog-2/guia-base)
-2. Hacer clic en el botón **"Use this template"** → **"Create a new repository"**
-3. Crear un repositorio nuevo para tu equipo (ej: `equipo-01-tp`)
-4. Clonar **tu nuevo repositorio** para comenzar a trabajar
-
-El repositorio incluye:
-- Estructura de directorios para TADs (Listas, Pilas, Colas, Árboles, Tablas Hash, Conjuntos)
-- Tests automatizados con CTest
-- Utilidades y aserciones
-- Proyecto CMake listo para compilar
+{% include unidades-tarjetas.html %}
 
 ---
 

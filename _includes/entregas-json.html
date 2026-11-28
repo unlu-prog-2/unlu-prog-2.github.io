@@ -1,0 +1,14 @@
+<script type="application/json" id="datos-entregas">
+[
+{%- assign primero = true -%}
+{%- for u in site.data.unidades -%}
+{%- for p in u.practicas -%}
+{%- if p.entrega -%}
+{%- unless primero %},{% endunless -%}
+{%- assign primero = false -%}
+{"unidad":{{ u.numero }},"titulo":{{ p.titulo | jsonify }},"url":{{ '/' | append: p.ruta | replace: '.md', '.html' | relative_url | jsonify }},"entrega":"{{ p.entrega | date: "%Y-%m-%d" }}"}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+]
+</script>

@@ -408,3 +408,54 @@ div.highlighter-rouge code {
 .unidad-pie a {
   color: var(--tinta);
 }
+
+/* ===== Home ===== */
+html { scroll-padding-top: 5rem; }
+
+.bienvenida {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .bienvenida { grid-template-columns: 1fr; }
+}
+
+.unidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 2px solid #1d1d1f;
+  border-radius: 10px 14px 9px 12px;
+  box-shadow: 4px 4px 0 #1d1d1f;
+  padding: 0.75rem 1rem;
+}
+
+.tarjeta h3 {
+  font-family: var(--fuente-titulo);
+  margin: 0 0 0.5rem;
+}
+
+.tarjeta-numero {
+  background: #ffd23f;
+  padding: 0 0.4rem;
+}
+
+.tarjeta ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.proxima-entrega {
+  background: #fff;
+  border: 2px solid #1d1d1f;
+  border-left: 8px solid #ffd23f;
+  padding: 0.6rem 1rem;
+  font-family: var(--fuente-titulo);
+}
