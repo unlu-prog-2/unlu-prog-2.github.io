@@ -1,18 +1,10 @@
-# Estructuras de Datos y Algoritmos 1 / Programación 2
+# Estructuras de Datos y Algoritmos 1
 
-Bienvenidas y bienvenidos al sitio oficial de las asignaturas **Estructuras de Datos y Algoritmos 1** (EDA 1, plan nuevo) y **Programación 2** (plan viejo).
+Bienvenidas y bienvenidos al sitio oficial de la asignatura **Estructuras de Datos y Algoritmos 1** (EDA 1).
 
-## 📚 Sobre las materias
+## 📚 Sobre la materia
 
-Esta cátedra dicta dos materias con contenidos relacionados pero programas ligeramente distintos:
-
-### EDA 1 — Estructuras de Datos y Algoritmos 1 (Plan nuevo)
-
-**→ [Ver cronograma y materiales específicos de EDA 1](guia-eda1.md)**
-
-### Programación 2 (Plan viejo)
-
-**→ [Ver cronograma y materiales específicos de Programación 2](guia-prog2.md)**
+**→ [Ver cronograma y materiales de EDA 1](guia-eda1.md)**
 
 ## 👨‍🏫 Equipo docente
 
@@ -35,13 +27,11 @@ Todo el contenido de prácticas ya está integrado en este sitio.
 
 **→ [Ver guía completa de EDA 1](guia-eda1.md)**
 
-**→ [Ver guía completa de Programación 2](guia-prog2.md)**
-
-Desde esas páginas vas a encontrar:
+Desde esa página vas a encontrar:
 - Enunciados de todos los trabajos prácticos
 - Ejercicios teóricos y prácticos
 - Guías de configuración del ambiente (VS Code, Git)
-- Cronogramas específicos por materia
+- Cronograma de entregas
 
 ### 💻 Guía Base — Plantilla de proyecto para equipos
 Repositorio plantilla que contiene la estructura base del proyecto con archivos para completar a lo largo de toda la cursada.

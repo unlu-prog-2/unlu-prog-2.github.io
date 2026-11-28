@@ -2,7 +2,7 @@
 title: TAD Colas - Operaciones, implementaciones y complejidad
 ---
 
-[← Volver a Programación II](../guia-prog2.md)
+[← Volver a EDA 1](../guia-eda1.md)
 
 # TAD Colas - Operaciones, implementaciones y complejidad
 
