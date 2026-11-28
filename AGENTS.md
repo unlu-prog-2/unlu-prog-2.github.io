@@ -1,9 +1,6 @@
 # AGENTS.md
 
-Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján. Cubre dos materias:
-
-- **Programación 2** (plan viejo).
-- **EDA 1 — Estructuras de Datos y Algoritmos 1** (plan nuevo).
+Sitio web de la materia **EDA 1 — Estructuras de Datos y Algoritmos 1** de la Universidad Nacional de Luján.
 
 - URL: https://unlu-prog-2.github.io
 - Contenido en español rioplatense (voseo: "podés", "tenés").
@@ -13,9 +10,8 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
 
 | Ruta | Contenido |
 |------|-----------|
-| `index.md` | Home: materias, equipo docente, Discord, repositorio plantilla `guia-base`. |
-| `guia-prog2.md` | Cronograma de Programación 2. Lista de apuntes y tabla de prácticas con fechas de entrega. |
-| `guia-eda1.md` | Cronograma de EDA 1. Cubre solo Repaso a Colas. Árboles, Tablas Hash y Conjuntos corresponden a EDA 2. |
+| `index.md` | Home: materia, equipo docente, Discord, repositorio plantilla `guia-base`. |
+| `guia-eda1.md` | Cronograma de EDA 1. Lista de apuntes y tabla de prácticas con fechas de entrega. Cubre Repaso a Colas. |
 | `material/` | Apuntes teóricos (`<tema>-apunte.md`) y guías de entorno (C, CMake, VS Code, modelo de memoria). |
 | `material/git/` | Guías de Git y GitHub. |
 | `material/imagenes/` | Capturas de pantalla de las guías de entorno. |
@@ -36,7 +32,7 @@ Sitio web de la cátedra de Programación 2 de la Universidad Nacional de Luján
   title: TAD Pilas - Operaciones, implementaciones y complejidad
   ---
 
-  [← Volver a Programación II](../guia-prog2.md)
+  [← Volver a EDA 1](../guia-eda1.md)
   ```
 
 - Los links internos apuntan al archivo `.md` con ruta relativa. Jekyll los convierte a `.html`.
@@ -80,15 +76,28 @@ Si el bloque tiene errores, la página muestra el texto original y una nota roja
 
 ## Agregar contenido
 
-- **Apunte nuevo**: crear `material/<tema>-apunte.md`. Agregar el link en la lista de `guia-prog2.md`. Si el tema es de EDA 1, agregarlo también en `guia-eda1.md`.
-- **Práctica nueva**: crear `practicas/TP<n>_<Tema>.md`. Agregar la fila en la tabla de prácticas de cada guía que corresponda.
-- **Fecha de entrega**: editar la columna "Fecha de entrega" en `guia-prog2.md` y en `guia-eda1.md`. Formato `DD/MM`.
+- **Apunte nuevo**: crear `material/<tema>-apunte.md`. Agregar el link en la lista de `guia-eda1.md`.
+- **Práctica nueva**: crear `practicas/TP<n>_<Tema>.md`. Agregar la fila en la tabla de prácticas de `guia-eda1.md`.
+- **Fecha de entrega**: editar la columna "Fecha de entrega" en `guia-eda1.md`. Formato `DD/MM`.
 
 ## Contenido de la cátedra
 
 - Los TADs se implementan en C. Los alumnos parten del repositorio plantilla [`unlu-prog-2/guia-base`](https://github.com/unlu-prog-2/guia-base) (CMake + CTest).
 - Los apuntes usan los nombres de operaciones de la implementación de cátedra (por ejemplo `p_crear`, `p_apilar`, `te_crear`). Mantener esos nombres al escribir ejemplos.
-- El "árbol B+" de la cátedra es un **B Mejorado**, no el B+ clásico de bibliografía. Es un árbol B con redistribución entre hojas hermanas al insertar y préstamo desde ambos hermanos al eliminar. Ver `material/arboles-b-apunte.md`.
+
+## Contenido de EDA 2
+
+Árboles, Tablas Hash y Conjuntos corresponden a EDA 2. EDA 2 todavía no se dicta, así que el sitio no publica ese contenido.
+
+- Los archivos están en el historial de git, en el commit `6fc9a3f`:
+  - `material/arboles-apunte.md`
+  - `material/arboles-b-apunte.md`
+  - `material/tablas-hash-apunte.md`
+  - `practicas/TP6_Arboles.md`
+  - `practicas/TP7_Tabla_Hash.md`
+  - `practicas/TP8_Conjuntos.md`
+- Para recuperar un archivo: `git checkout 6fc9a3f -- <ruta>`. La primera línea de cada archivo enlaza a `guia-prog2.md`, que ya no existe. Cambiar ese link a la guía que corresponda.
+- El "árbol B+" de la cátedra es un **B Mejorado**, no el B+ clásico de bibliografía. Es un árbol B con redistribución entre hojas hermanas al insertar y préstamo desde ambos hermanos al eliminar.
 - Terminología de árboles B: "página" = nodo, "rama" = hijo. Orden $m$: hasta $m-1$ claves y $m$ ramas por página.
 
 ## Verificación

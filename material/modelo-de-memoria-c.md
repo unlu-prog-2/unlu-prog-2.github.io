@@ -2,7 +2,7 @@
 title: Modelo de memoria en C
 ---
 
-[← Volver a Programación II](../guia-prog2.md)
+[← Volver a EDA 1](../guia-eda1.md)
 
 # Modelo de memoria en C
 

@@ -110,7 +110,7 @@ También es recomendable instalar el "C/C++ Extension Pack" que incluye:
 ### Paso 1: Crear una carpeta para tu proyecto
 
 1. En Visual Studio Code, ve a "File" > "Open Folder..."
-2. Crea o selecciona una carpeta para tu proyecto (ejemplo: "Programacion II")
+2. Crea o selecciona una carpeta para tu proyecto (ejemplo: "EDA1")
 
 ![Abrir carpeta](imagenes/vscode-open-folder.jpg)
 
