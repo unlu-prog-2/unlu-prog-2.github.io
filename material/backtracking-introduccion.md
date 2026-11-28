@@ -2,8 +2,6 @@
 title: Introducción rápida a Backtracking
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # Introducción rápida a Backtracking
 
 Backtracking es una técnica para resolver problemas de búsqueda construyendo soluciones "de a poco".

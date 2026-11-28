@@ -2,8 +2,6 @@
 title: Modelo de memoria en C
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # Modelo de memoria en C
 
 Esta guía resume el modelo de memoria que solemos usar para razonar programas en C. No representa todos los detalles de un sistema operativo real, pero sirve para entender punteros, variables, llamadas a función y memoria dinámica.

@@ -10,13 +10,18 @@ Sitio web de la materia **EDA 1 — Estructuras de Datos y Algoritmos 1** de la 
 
 | Ruta | Contenido |
 |------|-----------|
-| `index.md` | Home: materia, equipo docente, Discord, repositorio plantilla `guia-base`. |
-| `guia-eda1.md` | Cronograma de EDA 1. Lista de apuntes y tabla de prácticas con fechas de entrega. Cubre Repaso a Colas. |
+| `index.md` | Home de bienvenida: próxima entrega, tarjetas de unidades y pasos de inicio. |
+| `cronograma.md` | Cronograma de EDA 1. Tabla de prácticas con fechas de entrega, generada desde `_data/unidades.yml`. |
+| `entorno.md` | Herramientas, guías de entorno y repositorio plantilla `guia-base`. |
+| `catedra.md` | Equipo docente y Discord. |
+| `_data/unidades.yml` | Unidades de EDA 1. Cada unidad tiene `numero`, `titulo`, `apuntes` y `practicas`. Cada práctica puede tener `entrega`. |
+| `_layouts/default.html` | Layout de todas las páginas. Agrega la barra de navegación. En las páginas listadas en `_data/unidades.yml` agrega miga de pan y pie de unidad. |
 | `material/` | Apuntes teóricos (`<tema>-apunte.md`) y guías de entorno (C, CMake, VS Code, modelo de memoria). |
 | `material/git/` | Guías de Git y GitHub. |
 | `material/imagenes/` | Capturas de pantalla de las guías de entorno. |
 | `practicas/` | Enunciados de prácticas (`TP<n>_<Tema>.md`) y TPs integradores (`TP_<nombre>.md`). |
 | `practicas/archivos/` | Archivos de entrada y salida esperada para los TPs. |
+| `_includes/` | Fragmentos del layout: `nav.html`, `miga.html`, `unidad-pie.html`, `unidades-tarjetas.html` y `entregas-json.html`. |
 | `_includes/head-custom.html` | Carga en cada página las fuentes de Google Fonts, `cuaderno.css`, Mermaid, el bloque `eda` y MathJax. |
 | `assets/js/` | Inicializa Mermaid y MathJax. `eda.js` y `eda/` dibujan los bloques `eda`. |
 | `assets/css/` | Tema visual del cuaderno. |
@@ -25,16 +30,15 @@ Sitio web de la materia **EDA 1 — Estructuras de Datos y Algoritmos 1** de la 
 
 ## Convenciones de páginas
 
-- Cada apunte empieza con front matter `title:` y un link de vuelta en la primera línea:
+- Cada apunte empieza con front matter `title:`. El apunte no lleva link de vuelta.
 
   ```markdown
   ---
   title: TAD Pilas - Operaciones, implementaciones y complejidad
   ---
-
-  [← Volver a EDA 1](../guia-eda1.md)
   ```
 
+- El layout agrega barra, miga y pie a las páginas listadas en `_data/unidades.yml`.
 - Los links internos apuntan al archivo `.md` con ruta relativa. Jekyll los convierte a `.html`.
 - Bloques de código con lenguaje explícito: `c`, `bash`, `cmake`, `text`, `mermaid`, `eda`.
 - Diagramas: bloques ` ```mermaid `. `assets/js/mermaid-init.js` los renderiza.
@@ -76,9 +80,9 @@ Si el bloque tiene errores, la página muestra el texto original y una nota roja
 
 ## Agregar contenido
 
-- **Apunte nuevo**: crear `material/<tema>-apunte.md`. Agregar el link en la lista de `guia-eda1.md`.
-- **Práctica nueva**: crear `practicas/TP<n>_<Tema>.md`. Agregar la fila en la tabla de prácticas de `guia-eda1.md`.
-- **Fecha de entrega**: editar la columna "Fecha de entrega" en `guia-eda1.md`. Formato `DD/MM`.
+- **Apunte nuevo**: crear `material/<tema>-apunte.md`. Agregarlo a su unidad en `_data/unidades.yml`.
+- **Práctica nueva**: crear `practicas/TP<n>_<Tema>.md`. Agregarla a su unidad en `_data/unidades.yml`.
+- **Fecha de entrega**: editar el campo `entrega` en `_data/unidades.yml`. Formato `AAAA-MM-DD`.
 
 ## Contenido de la cátedra
 
@@ -96,7 +100,7 @@ Si el bloque tiene errores, la página muestra el texto original y una nota roja
   - `practicas/TP6_Arboles.md`
   - `practicas/TP7_Tabla_Hash.md`
   - `practicas/TP8_Conjuntos.md`
-- Para recuperar un archivo: `git checkout 6fc9a3f -- <ruta>`. La primera línea de cada archivo enlaza a `guia-prog2.md`, que ya no existe. Cambiar ese link a la guía que corresponda.
+- Para recuperar un archivo: `git checkout 6fc9a3f -- <ruta>`. La primera línea de cada archivo enlaza a `guia-prog2.md`, que ya no existe. Borrar esa línea y agregar el archivo a `_data/unidades.yml`.
 - El "árbol B+" de la cátedra es un **B Mejorado**, no el B+ clásico de bibliografía. Es un árbol B con redistribución entre hojas hermanas al insertar y préstamo desde ambos hermanos al eliminar.
 - Terminología de árboles B: "página" = nodo, "rama" = hijo. Orden $m$: hasta $m-1$ claves y $m$ ramas por página.
 
@@ -130,6 +134,7 @@ plugins:
   - jekyll-titles-from-headings
   - jekyll-readme-index
   - jekyll-seo-tag
+  - jekyll-redirect-from
 relative_links:
   enabled: true
 exclude:

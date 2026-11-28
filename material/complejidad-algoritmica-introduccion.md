@@ -2,8 +2,6 @@
 title: Introducción rápida a Complejidad Algorítmica
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # Introducción rápida a Complejidad Algorítmica
 
 La complejidad algorítmica permite estimar cómo crece el costo de un algoritmo cuando crece el tamaño de la entrada.

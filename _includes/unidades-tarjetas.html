@@ -1,0 +1,15 @@
+<div class="unidades" id="tarjetas-unidades">
+{% for u in site.data.unidades -%}
+<section class="tarjeta">
+<h3><span class="tarjeta-numero">{{ u.numero }}</span> · {{ u.titulo }}</h3>
+<ul>
+{% for a in u.apuntes -%}
+<li>Apunte: <a href="{{ '/' | append: a.ruta | replace: '.md', '.html' | relative_url }}">{{ a.titulo }}</a></li>
+{% endfor -%}
+{% for p in u.practicas -%}
+<li><a href="{{ '/' | append: p.ruta | replace: '.md', '.html' | relative_url }}">{{ p.titulo }}</a> — {% if p.entrega %}{{ p.entrega | date: "%d/%m" }}{% else %}no se entrega{% endif %}</li>
+{% endfor -%}
+</ul>
+</section>
+{% endfor -%}
+</div>

@@ -5,6 +5,7 @@ url: "https://unlu-prog-2.github.io"
 
 plugins:
 - jekyll-feed
+- jekyll-redirect-from
 
 markdown: kramdown
 kramdown:

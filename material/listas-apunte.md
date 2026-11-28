@@ -2,8 +2,6 @@
 title: TAD Listas — Operaciones, implementaciones y complejidad
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # TAD Listas — Operaciones, implementaciones y complejidad
 
 Esta guía complementa la práctica de Listas. Cubre el TAD abstracto, las tres implementaciones de la cátedra, el TAD Iterador y casos de uso con análisis de complejidad.
