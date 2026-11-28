@@ -38,6 +38,8 @@ vista Cursada: pila Recursividad TADs Listas Pilas Colas
 
 <section class="memoria" markdown="1">
 
+<svg class="memoria-luto" viewBox="0 0 40 60" width="30" height="45" role="img" aria-label="Cinta de luto"><path d="M8 56 L24 24 C30 12 26 4 20 4 C14 4 10 12 16 24" fill="none" stroke="#1d1d1f" stroke-width="7" stroke-linejoin="round"/><path d="M16 24 L32 56" stroke="#fff" stroke-width="11"/><path d="M16 24 L32 56" stroke="#1d1d1f" stroke-width="7"/></svg>
+
 ## En memoria de Pablo Chale
 
 <div class="memoria-cuerpo">
