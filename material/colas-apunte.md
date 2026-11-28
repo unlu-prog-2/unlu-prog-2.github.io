@@ -2,8 +2,6 @@
 title: TAD Colas - Operaciones, implementaciones y complejidad
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # TAD Colas - Operaciones, implementaciones y complejidad
 
 Esta guía complementa la práctica de Colas. Cubre el TAD abstracto, las tres implementaciones de la cátedra (arreglos, punteros y cola circular), y casos de uso con análisis de complejidad.

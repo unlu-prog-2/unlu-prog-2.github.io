@@ -1,0 +1,13 @@
+<nav class="miga" aria-label="Miga de pan">
+  <a href="{{ '/' | relative_url }}">EDA 1</a> ›
+  {{ unidad_actual.numero }} · {{ unidad_actual.titulo }} ›
+  {% assign primero = true %}
+  {% for a in unidad_actual.apuntes %}
+    {% unless primero %} | {% endunless %}{% assign primero = false %}
+    {% if a.ruta == page.path %}<span aria-current="page">{{ a.titulo }}</span>{% else %}<a href="{{ '/' | append: a.ruta | replace: '.md', '.html' | relative_url }}">{{ a.titulo }}</a>{% endif %}
+  {% endfor %}
+  {% for p in unidad_actual.practicas %}
+    {% unless primero %} | {% endunless %}{% assign primero = false %}
+    {% if p.ruta == page.path %}<span aria-current="page">{{ p.titulo }}</span>{% else %}<a href="{{ '/' | append: p.ruta | replace: '.md', '.html' | relative_url }}">{{ p.titulo }}</a>{% endif %}
+  {% endfor %}
+</nav>

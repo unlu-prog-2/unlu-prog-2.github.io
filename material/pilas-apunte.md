@@ -2,8 +2,6 @@
 title: TAD Pilas - Operaciones, implementaciones y complejidad
 ---
 
-[← Volver a EDA 1](../guia-eda1.md)
-
 # TAD Pilas - Operaciones, implementaciones y complejidad
 
 Esta guía complementa la práctica de Pilas. Cubre el TAD abstracto, las dos implementaciones de la cátedra (arreglos y punteros), y casos de uso con análisis de complejidad.

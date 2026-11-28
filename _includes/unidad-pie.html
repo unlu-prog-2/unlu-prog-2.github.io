@@ -1,0 +1,18 @@
+{% assign idx_ant = unidad_idx | minus: 1 %}
+{% assign idx_sig = unidad_idx | plus: 1 %}
+<nav class="unidad-pie" aria-label="Unidades">
+  <span class="unidad-pie-ant">
+    {% if idx_ant >= 0 %}
+      {% assign u = site.data.unidades[idx_ant] %}
+      {% if u.apuntes.size > 0 %}{% assign destino = u.apuntes.first.ruta %}{% else %}{% assign destino = u.practicas.first.ruta %}{% endif %}
+      <a href="{{ '/' | append: destino | replace: '.md', '.html' | relative_url }}">← {{ u.numero }} · {{ u.titulo }}</a>
+    {% endif %}
+  </span>
+  <span class="unidad-pie-sig">
+    {% if idx_sig < site.data.unidades.size %}
+      {% assign u = site.data.unidades[idx_sig] %}
+      {% if u.apuntes.size > 0 %}{% assign destino = u.apuntes.first.ruta %}{% else %}{% assign destino = u.practicas.first.ruta %}{% endif %}
+      <a href="{{ '/' | append: destino | replace: '.md', '.html' | relative_url }}">{{ u.numero }} · {{ u.titulo }} →</a>
+    {% endif %}
+  </span>
+</nav>
