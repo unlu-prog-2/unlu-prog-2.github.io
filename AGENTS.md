@@ -31,7 +31,6 @@ Sitio web de la materia **EDA 1 — Estructuras de Datos y Algoritmos 1** de la 
 ## Convenciones de páginas
 
 - Cada apunte empieza con front matter `title:`. El apunte no lleva link de vuelta.
-- El layout agrega barra, miga y pie a las páginas listadas en `_data/unidades.yml`.
 
   ```markdown
   ---
@@ -39,6 +38,7 @@ Sitio web de la materia **EDA 1 — Estructuras de Datos y Algoritmos 1** de la 
   ---
   ```
 
+- El layout agrega barra, miga y pie a las páginas listadas en `_data/unidades.yml`.
 - Los links internos apuntan al archivo `.md` con ruta relativa. Jekyll los convierte a `.html`.
 - Bloques de código con lenguaje explícito: `c`, `bash`, `cmake`, `text`, `mermaid`, `eda`.
 - Diagramas: bloques ` ```mermaid `. `assets/js/mermaid-init.js` los renderiza.

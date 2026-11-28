@@ -10,7 +10,7 @@ redirect_from: /guia-eda1.html
 
 Bienvenidas y bienvenidos a **Estructuras de Datos y Algoritmos 1**. En esta materia vas a aprender a organizar datos en memoria y a medir cuánto cuesta cada operación. Vas a trabajar con recursividad, tipos abstractos de datos, listas, pilas y colas, y los vas a implementar en C.
 
-La cursada avanza por unidades. Cada unidad tiene un apunte y una práctica. Las prácticas se resuelven en equipo, en un repositorio de GitHub. Las consultas van al Discord de la materia. La materia la dicta Mario Perello con su equipo docente en Luján y Chivilcoy. [Conocé a la cátedra](catedra.md).
+La cursada avanza por unidades. Cada unidad tiene sus apuntes y sus prácticas. Las prácticas se resuelven en equipo, en un repositorio de GitHub. Las consultas van al Discord de la materia. La materia la dicta Mario Perello con su equipo docente en Luján y Chivilcoy. [Conocé a la cátedra](catedra.md).
 
 </div>
 <div class="bienvenida-dibujo" markdown="1">
@@ -32,7 +32,7 @@ vista Cursada: pila Recursividad TADs Listas Pilas Colas
 {% include entregas-json.html %}
 <script type="module" src="{{ '/assets/js/proxima-entrega.js' | relative_url }}"></script>
 
-## Unidades {#titulo-unidades}
+## Unidades {#unidades}
 
 {% include unidades-tarjetas.html %}
 
