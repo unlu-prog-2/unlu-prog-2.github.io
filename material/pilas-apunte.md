@@ -18,6 +18,15 @@ Ejemplo intuitivo: una pila de platos. Solo se puede agregar y retirar por arrib
 
 El TAD define *qué* operaciones se pueden hacer, sin imponer *cómo* se guarda internamente.
 
+```eda
+vista Abstracta [TAD]: pila e1 e2 e3
+vista Arreglo [pilas_arreglos.c]: arreglo e1 e2 e3 _ _ | tope=3
+vista Punteros [pilas_punteros.c]: enlazada e3 e2 e1 | tope
+nota Abstracta: Solo importa el orden. No dice nada de la memoria.
+nota Arreglo: Arreglo contiguo de TAMANIO_MAXIMO posiciones. El último elemento está en valores[tope-1].
+nota Punteros: Cada nodo vive suelto en el heap. tope apunta al primero de la cadena.
+```
+
 ### Operaciones abstractas
 
 | Operación | Firma                               | Intención                                                                             |
@@ -47,11 +56,8 @@ struct PilaRep {
 Si `tope = 0`, la pila está vacía.
 Si `tope = k`, hay elementos válidos en `valores[0..k-1]`.
 
-```text
-índice:  [0]  [1]  [2]  [3]  ...
-valores:  e1   e2   e3   --
-                    ^
-                 tope = 3
+```eda
+vista Arreglo [pilas_arreglos.c]: arreglo e1 e2 e3 _ _ | tope=3
 ```
 
 ### Particularidades
@@ -91,11 +97,8 @@ struct PilaRep {
 
 Cada elemento se guarda en un nodo independiente y `tope` apunta al primer nodo de la cadena.
 
-```text
-tope
-  |
-  v
-[e3|*] -> [e2|*] -> [e1|NULL]
+```eda
+vista Punteros [pilas_punteros.c]: enlazada e3 e2 e1 | tope
 ```
 
 ### Particularidades
